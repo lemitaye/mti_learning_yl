@@ -143,7 +143,7 @@ regional <- map(seq_along(outcomes), function(i) {
 }) |> do.call(what = cbind, args = _)
 
 common <- paste(
-  "Lean controls include sex, R1 stunting and caregiver education, household",
+  "Controls include sex, R1 stunting and caregiver education, household",
   "size, wealth, and a cohort indicator. R4 scores enter once per participant",
   "and use R3 household resources. Employment uses participant-round",
   "observations and includes a round indicator."

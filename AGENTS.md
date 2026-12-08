@@ -33,8 +33,7 @@ guidance in the archive is background only; check it against the active code.
 
 `main.tex` in the active Overleaf project reads `sections/` and
 `appendices/exhibits.tex`. Its `references.bib` is maintained by Zotero Better
-BibTeX On Change through Dropbox. See README.md for the reference search setup
-and printed-reference overrides.
+BibTeX On Change through Dropbox. See README.md for the reference search setup.
 
 In the earlier manuscript, `main.tex` included `abstract`, `intro`, `literature`, `data`, `strategy`,
 `results`, `robustness`, and `conclusion`. At the initial audit, `literature.tex`
@@ -208,7 +207,7 @@ Build the active manuscript from its Dropbox/Overleaf project directory:
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The active manuscript uses pdfLaTeX and natbib/BibTeX with `mti-source-nat.bst`.
+The active manuscript uses pdfLaTeX and natbib/BibTeX with `plainnat`.
 The earlier manuscript used `fontspec` and Times New Roman and needed XeLaTeX
 or LuaLaTeX. Check compilation logs, references, citations, table numbering,
 and the rendered pages after edits.
@@ -830,6 +829,11 @@ coverage, not evidence that secondary employment does not exist.
 The continuation is mirrored to Overleaf and included after tableI_pooled
 with caption's ContinuedFloat. Two-page preview and aggregate checks are in
 temp/pooled_summary_statistics/. All existing data and regressions preserved.
+
+In the active manuscript, the four mutually exclusive employment shares
+now occupy the final four rows of Table 2 (`tables/tableI_pooled.tex`).
+`code/13_pooled_summary_statistics.R` exports the merged table and retains the
+share audit CSV. The former standalone employment table is retired.
 
 
 ## First-ranked summary employment groups (2026-11-04)

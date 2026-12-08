@@ -1,4 +1,4 @@
-# Figure 1: mutually exclusive employment categories in the pooled lean sample.
+# Employment categories by region in the pooled lean sample.
 library(tidyverse)
 source("code/helpers/fixed_employment_sample.R")
 source("code/helpers/pooled_employment_sample.R")
@@ -28,30 +28,34 @@ shares <- sample |>
 stopifnot(all(near(summarise(group_by(shares, region), total = sum(share))$total, 1)))
 
 percent_label <- scales::label_percent(accuracy = 1)
-plot <- ggplot(shares, aes(share, region)) +
-  geom_col(aes(fill = category), width = 0.55, show.legend = FALSE) +
-  geom_text(aes(label = percent_label(share)), hjust = -0.2,
-            size = 3, colour = "#253341") +
-  facet_wrap(vars(category), ncol = 2) +
+plot <- ggplot(shares, aes(share, region, group = category)) +
+  geom_col(aes(fill = category), width = 0.64, orientation = "y",
+           position = position_stack(reverse = TRUE),
+           colour = "white", linewidth = 0.25) +
+  geom_text(aes(label = if_else(share > 0, percent_label(share), "")),
+            position = position_stack(vjust = 0.5, reverse = TRUE),
+            size = 3.3, colour = "white", fontface = "bold") +
   scale_fill_manual(values = c("#19756D", "#315F89", "#9A5526", "#626C7A")) +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   scale_x_continuous(
     breaks = seq(0, 1, 0.2), labels = percent_label,
-    expand = expansion(mult = c(0, 0.12))
+    expand = expansion(mult = 0)
   ) +
-  expand_limits(x = 0.6) +
-  labs(x = "Share of observations within region", y = NULL) +
+  coord_cartesian(xlim = c(0, 1)) +
+  labs(x = "Share of observations within region", y = NULL, fill = NULL,
+       caption = "Percentages are rounded to the nearest whole number.") +
   theme_minimal(base_size = 11) +
   theme(
     panel.grid.major.y = element_blank(),
     panel.grid.minor = element_blank(),
-    panel.spacing = grid::unit(1.1, "lines"),
-    strip.background = element_rect(fill = "#EEF2F5", colour = NA),
-    strip.text = element_text(face = "bold", colour = "#253341", margin = margin(6, 4, 6, 4)),
+    legend.position = "bottom",
+    legend.text = element_text(size = 9, colour = "#253341"),
+    plot.caption = element_text(size = 8, hjust = 0, colour = "#253341"),
     axis.text = element_text(colour = "#253341"),
-    plot.margin = margin(8, 10, 6, 8)
+    plot.margin = margin(8, 19, 6, 8)
   )
 
 dir.create("output/figures", recursive = TRUE, showWarnings = FALSE)
 ggsave("output/figures/employ_gr.pdf", plot, device = grDevices::pdf,
-       width = 175, height = 112, units = "mm", bg = "white")
+       width = 175, height = 86, units = "mm", bg = "white")
 print(select(shares, region, category, n, share), n = Inf)

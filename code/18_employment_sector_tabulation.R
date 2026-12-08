@@ -53,7 +53,7 @@ writeLines(c(
         sum(sample$group == groups[2]), "")),
   "\\bottomrule\\end{tabular}\\begin{tablenotes}\\scriptsize",
   "\\item Shares use all participant-round observations in each group in",
-  "Table~\\ref{tab:employment-partition}. Only salary and wage jobs are shown.",
+  "Table~\\ref{tab:sum-stat}. Only salary and wage jobs are shown.",
   "Employer type refers to the first-ranked R5 or annual main R7 job.",
   "Private covers companies, enterprises, and cooperatives. Public covers",
   "government and public-sector employers. Other or unknown includes all",

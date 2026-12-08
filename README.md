@@ -201,9 +201,8 @@ and Dropbox running for automatic updates. Edit or add records in Zotero and
 cite the synced key in Overleaf. Changes made directly to the generated
 `references.bib` can be overwritten by the next export.
 
-The manuscript's custom BibTeX style preserves some printed reference text in
-`bibliography/source-entries.tex`. Update or remove the relevant override when
-you want an edited Zotero record to change that existing printed entry.
+Recompile in Overleaf after Dropbox syncs. The manuscript uses `plainnat` to
+generate the printed bibliography directly from `references.bib`.
 
 ## Raw-data release migration (R7)
 
@@ -753,6 +752,11 @@ coverage, not evidence that secondary employment does not exist.
 The continuation is mirrored to Overleaf and included after tableI_pooled
 with caption's ContinuedFloat. Two-page preview and aggregate checks are in
 temp/pooled_summary_statistics/. All existing data and regressions preserved.
+
+In the active manuscript, the four mutually exclusive employment shares
+now occupy the final four rows of Table 2 (`tables/tableI_pooled.tex`).
+`code/13_pooled_summary_statistics.R` exports the merged table and retains the
+share audit CSV. The former standalone employment table is retired.
 
 
 ## First-ranked summary employment groups (2026-11-04)
