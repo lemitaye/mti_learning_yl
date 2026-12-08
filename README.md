@@ -173,11 +173,14 @@ rerun regressions. Original Table 2 significance is not robust to clustering.
 
 Generated LaTeX tables and the employment figure are retained in `output/` and
 also mirrored to `tables/` and `figures/` in the Dropbox project
-`/Users/user/Library/CloudStorage/Dropbox/Apps/Overleaf/MTI and Employment - Revision (AE)`.
+`/Users/user/Library/CloudStorage/Dropbox/Apps/Overleaf/The Effects of MTI on Employment: Evidence from Ethiopia`.
 `code/helpers/export_paths.R` centralizes this behavior. Override with
 `Sys.setenv(MTI_OVERLEAF_DIR = "/another/project")`; set it to `""` to disable
 external exports (also use this for isolated analysis tests). A missing or
 unwritable destination produces a warning and retains local results.
+In the active project, the legacy regression exporter mirrors Tables III and V
+as `tableIII_legacy.tex` and `tableV_legacy.tex`, preserving the pooled files
+under their manuscript names. Local output filenames are unchanged.
 Existing changed destination files are backed up by content hash under
 `temp/overleaf_backups/` before replacement. This includes legacy exports
 whose specifications/headings differ from the historical manuscript tables.
@@ -187,6 +190,20 @@ is not updated or required. The personal viewer reads this staged copy. Explicit
 `07_table_main.R` and `09_table_rev.R` do not trigger the Dropbox mirror.
 Descriptive figures use the base PDF device to avoid the optional Cairo/XQuartz
 system dependency. The default pipeline now needs no local manuscript folder.
+
+## Zotero bibliography
+
+The active Overleaf project searches the Zotero group library
+`MTI_and_Employment_ETH_YLS` via Advanced Reference Search. On this Mac,
+Zotero's Better BibTeX **On Change** export writes `references.bib` into the
+active Dropbox project, and Dropbox sync carries it to Overleaf. Keep Zotero
+and Dropbox running for automatic updates. Edit or add records in Zotero and
+cite the synced key in Overleaf. Changes made directly to the generated
+`references.bib` can be overwritten by the next export.
+
+The manuscript's custom BibTeX style preserves some printed reference text in
+`bibliography/source-entries.tex`. Update or remove the relevant override when
+you want an edited Zotero record to change that existing printed entry.
 
 ## Raw-data release migration (R7)
 
@@ -225,10 +242,10 @@ Latest constructed data have multiple Round 6 calls per child: do not assume
 The original Dropbox project `MTI and Employment Outcomes NFR` is protected as
 the pre-revision archive. Its eight tables and employment figure were restored
 from the backups preceding the first automated export. The helper rejects any
-attempt to export there, including through `MTI_OVERLEAF_DIR`. Revision exports
-go to `MTI and Employment - Revision (AE)`; version backups are now namespaced
-by destination folder under `temp/overleaf_backups/`. Restoration evidence and
-a recovery snapshot are in `temp/overleaf_project_recovery/`.
+attempt to export there, including through `MTI_OVERLEAF_DIR`. Version backups
+are namespaced by destination folder under `temp/overleaf_backups/`. The
+previous Applied Economics revision is no longer the default export destination.
+Restoration evidence and a recovery snapshot are in `temp/overleaf_project_recovery/`.
 
 ## Folder reorganization verification (2026-10-31)
 

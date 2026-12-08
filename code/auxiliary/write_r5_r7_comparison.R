@@ -21,7 +21,7 @@ lines <- c(
   "\\begin{landscape}",
   "\\begin{table}[!htbp]\\centering",
   "\\caption{Main Employment Results}",
-  "\\label{tab:r5r7compare}",
+  "\\label{tab:r5r7compare}\\label{tab:mainreg}",
   "\\linespread{1}\\selectfont",
   "\\begin{threeparttable}\\small",
   "\\begin{tabular}{lrrrrrrrr}\\toprule",

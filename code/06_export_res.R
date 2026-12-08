@@ -119,5 +119,6 @@ source("code/07_table_main.R")
 local({
   source("code/helpers/export_paths.R", local = TRUE)
   mirror_output(file.path("output/tables",
-                         paste0("table", c("II", "III", "IV", "V", "VI"), ".tex")), "tables")
+                         paste0("table", c("II", "III", "IV", "V", "VI"), ".tex")),
+                "tables", legacy = TRUE)
 })

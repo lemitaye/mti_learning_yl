@@ -1,4 +1,6 @@
 source("code/helpers/export_paths.R")
+stopifnot(basename(default_overleaf_dir) ==
+  "The Effects of MTI on Employment: Evidence from Ethiopia")
 sandbox <- tempfile('dual-export-');dir.create(sandbox);setwd(sandbox)
 dir.create('local');dir.create('overleaf');writeLines('old','overleaf/table.tex')
 Sys.setenv(MTI_OVERLEAF_DIR=file.path(sandbox,'overleaf'))
@@ -23,3 +25,23 @@ ok <- withCallingHandlers(mirror_output('local/table.tex','tables'),
   warning=function(e){w<<-TRUE;invokeRestart('muffleWarning')})
 stopifnot(w, identical(ok,FALSE))
 cat('PASS: pre-revision project is protected, including explicit environment overrides.\n')
+
+# Stand in for the active project without touching Dropbox.
+default_overleaf_dir <- file.path(sandbox, "active-project")
+dir.create(default_overleaf_dir)
+Sys.unsetenv("MTI_OVERLEAF_DIR")
+for (name in c("tableIII.tex", "tableV.tex")) {
+  src <- file.path("local", name)
+  writeLines("pooled", src)
+  stopifnot(mirror_output(src))
+  writeLines("legacy", src)
+  stopifnot(mirror_output(src, legacy = TRUE))
+  stopifnot(readLines(file.path(default_overleaf_dir, "tables", name)) == "pooled",
+            readLines(file.path(default_overleaf_dir, "tables",
+                               sub("[.]tex$", "_legacy.tex", name))) == "legacy")
+}
+Sys.setenv(MTI_OVERLEAF_DIR = file.path(sandbox, "overleaf"))
+stopifnot(mirror_output(src, legacy = TRUE),
+          readLines("overleaf/tables/tableV.tex") == "legacy",
+          !file.exists("overleaf/tables/tableV_legacy.tex"))
+cat('PASS: active destination keeps pooled and legacy tables separate and explicit alternates retain legacy filenames.\n')

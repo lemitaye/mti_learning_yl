@@ -31,7 +31,12 @@ guidance in the archive is background only; check it against the active code.
 | `_archive/` | Historical scripts, drafts, reports, notes, and a nested collaboration repository. Consult for provenance when useful; keep inactive and preserve history. |
 | `mti_learning_yl.Rproj` | RStudio project; use the repository root as the working directory. |
 
-`main.tex` includes `abstract`, `intro`, `literature`, `data`, `strategy`,
+`main.tex` in the active Overleaf project reads `sections/` and
+`appendices/exhibits.tex`. Its `references.bib` is maintained by Zotero Better
+BibTeX On Change through Dropbox. See README.md for the reference search setup
+and printed-reference overrides.
+
+In the earlier manuscript, `main.tex` included `abstract`, `intro`, `literature`, `data`, `strategy`,
 `results`, `robustness`, and `conclusion`. At the initial audit, `literature.tex`
 was empty; much of the literature and theory was embedded in `intro.tex`.
 Bibliography entries live in `refs.bib`; reuse verified citation keys and retain
@@ -179,9 +184,10 @@ project paths and creates generated-output directories. There is no dependency l
   header/row insertions are sensitive to layout changes. `09_table_rev.R` writes
   LaTeX directly.
 
-## Manuscript result mapping and build
+## Earlier manuscript result mapping and current build
 
-Table numbers follow active `main.tex` input order, not filename numbering:
+The table below documents the earlier manuscript. For the active draft,
+follow `appendices/exhibits.tex` for exhibit order and filenames:
 
 | Paper | Manuscript file | Generator / status |
 | --- | --- | --- |
@@ -196,16 +202,16 @@ Table numbers follow active `main.tex` input order, not filename numbering:
 `tableII.tex`, `tableIV.tex`, and `tableVI.tex` are commented out in `main.tex`.
 Review staged results before copying them into the manuscript.
 
-Build the manuscript from its Dropbox/Overleaf project directory, for example:
+Build the active manuscript from its Dropbox/Overleaf project directory:
 
 ```sh
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-`main.tex` uses `fontspec` and Times New Roman, so it needs XeLaTeX or LuaLaTeX
-and the font. The RStudio project's pdfLaTeX setting is not suitable for this
-manuscript. The bibliography uses natbib/BibTeX (`apalike`). Check compilation
-logs, references, citations, table numbering, and the rendered pages after edits.
+The active manuscript uses pdfLaTeX and natbib/BibTeX with `mti-source-nat.bst`.
+The earlier manuscript used `fontspec` and Times New Roman and needed XeLaTeX
+or LuaLaTeX. Check compilation logs, references, citations, table numbering,
+and the rendered pages after edits.
 
 ## Working and validation practices
 
@@ -258,11 +264,14 @@ changes. The conventional Panel A stars are retained for comparison only.
 
 Generated LaTeX tables and the employment figure are retained in `output/` and
 also mirrored to `tables/` and `figures/` in the Dropbox project
-`/Users/user/Library/CloudStorage/Dropbox/Apps/Overleaf/MTI and Employment - Revision (AE)`.
+`/Users/user/Library/CloudStorage/Dropbox/Apps/Overleaf/The Effects of MTI on Employment: Evidence from Ethiopia`.
 `code/helpers/export_paths.R` centralizes this behavior. Override with
 `Sys.setenv(MTI_OVERLEAF_DIR = "/another/project")`; set it to `""` to disable
 external exports (also use this for isolated analysis tests). A missing or
 unwritable destination produces a warning and retains local results.
+In the active project, the legacy regression exporter mirrors Tables III and V
+as `tableIII_legacy.tex` and `tableV_legacy.tex`, preserving the pooled files
+under their manuscript names. Local output filenames are unchanged.
 Existing changed destination files are backed up by content hash under
 `temp/overleaf_backups/` before replacement. This includes legacy exports
 whose specifications/headings differ from the historical manuscript tables.
@@ -310,10 +319,10 @@ Latest constructed data have multiple Round 6 calls per child: do not assume
 The original Dropbox project `MTI and Employment Outcomes NFR` is protected as
 the pre-revision archive. Its eight tables and employment figure were restored
 from the backups preceding the first automated export. The helper rejects any
-attempt to export there, including through `MTI_OVERLEAF_DIR`. Revision exports
-go to `MTI and Employment - Revision (AE)`; version backups are now namespaced
-by destination folder under `temp/overleaf_backups/`. Restoration evidence and
-a recovery snapshot are in `temp/overleaf_project_recovery/`.
+attempt to export there, including through `MTI_OVERLEAF_DIR`. Version backups
+are namespaced by destination folder under `temp/overleaf_backups/`. The
+previous Applied Economics revision is no longer the default export destination.
+Restoration evidence and a recovery snapshot are in `temp/overleaf_project_recovery/`.
 
 ## Folder reorganization verification (2026-10-31)
 
