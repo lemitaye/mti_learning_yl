@@ -1,0 +1,79 @@
+\section{Empirical Strategy}\label{empirical-strategy}
+
+As described in the last section, only Oromia and Tigray fully implemented the 1994 language of
+instruction policy, with nearly all of their primary school students learning in their respective
+mother languages. However, in the Amhara state and the South, local languages are used as mediums of
+instruction only up to grades six and four, respectively, and all subjects are taught in English
+beyond these grades. In the capital city, Amharic is the language of instruction only up to grade
+six.\footnote{The four core states and the capital together account for about 90 percent of
+Ethiopia's population, with the remaining peripheral states making up the rest.}
+
+We take advantage of these facts, namely the policy-induced and plausibly random geographic
+variation in MTI, to implement an IV-2SLS estimation strategy for our study. The impact of MTI on
+employment outcomes can be identified by estimating equation \eqref{eq:employment}, using the
+instrumental variables approach, where the exogenous instrument, the covariates, and the outcome
+variables are defined below. \(MTIintake_{is}\) represents the number of years of schooling in the
+mother tongue of the student \(i\) in the state \(s\), and is influenced by several factors,
+including, crucially, the heterogeneous MTI laws in different states, which form the basis of the
+instrumental variable defined below. The key coefficient, \(\beta\), captures the impact of the
+adoption of MTI on salary and wage employment.
+
+\begin{equation}
+\label{eq:employment}
+Y_{is} = \alpha + \beta \cdot MTIintake_{is} + X_{is}'\delta + \epsilon_{is}.
+\end{equation}
+
+The intake of MTI is endogenous in a regression of \eqref{eq:employment}, as it can potentially be
+impacted by unobserved individual and family-level characteristics, which also affect labor market
+outcomes. For example, although education is compulsory in Ethiopia for children between the ages of
+5 and 16, attendance laws are barely enforced, and many students drop out before completing
+elementary school for many reasons, with serious consequences for their employment outcomes.
+
+Our identification strategy is also suitable for addressing issues that may arise due to
+noncompliance with assignment. About 10 percent of all students live outside their ethnic home
+states, and the majority of them do not have the option of learning in their ethnic languages.
+Although they constitute less than 1 percent of the sample, there are also students who choose not
+to learn in their mother tongues and opt for the Amharic stream of education, likely expecting that
+education in Amharic might enhance their learning and economic outcomes later in life.
+
+The primary outcome variables, \(Y_{is}\), are employment outcomes for the student \(i\) in the
+state \(s\) in 2016, when the last complete YLS was conducted. They are indicator variables for
+salary employment and wage employment, which are turned on if subjects were employed when the
+surveys were conducted in 2016 and 2024.
+
+The covariates \(X_{is}'\), include anthropometric measures of the students when they were eight
+years old, a measure of their stuntedness, an indicator of poverty based on the amount of food
+consumed, an index of family wealth, a measure of caregiver's education, family size, various
+indicators of asset ownership (including land, house, and consumer durables), access to electricity,
+an indicator of urbanization, a gender dummy, an indicator of type of school (public vs. private),
+and a few other relevant variables.
+
+The instrumental variable, \(E_{is}\), defined in \eqref{eq:predicted-mti}, is what we have termed
+predicted MTI and is determined by the interaction of the ethnic background of the students and the
+MTI policies of the states where they are educated.
+
+\begin{equation}
+\label{eq:predicted-mti}
+E_{is} = \frac{N^{s}}{8} \cdot i^{M}.
+\end{equation}
+
+\(N^{s}\) is the number of legally mandated years of schooling in the mother tongue in the state
+\(s\); \(i^{M}\) is an indicator that is switched on if student \(i\) has access to mother tongue
+education. Some Amhara students who attend schools in certain school districts in Oromia and the
+South, and a small proportion of Oromo students who attend schools in the Amhara state, have the
+option to be educated in their native tongues. Consequently, in addition to students attending
+schools in their native tongues in their home states, \(i^{M}\) is switched on: 1) for Amhara
+students who learn in Amharic in some school districts in Oromia and SNNP, and 2) for Oromo students
+learning in Afaan Oromo in the special school districts of the Amhara state.
+
+We argue that the IV is as good as randomly assigned and varies independently of job market
+outcomes. The only source of variation in the predicted MTI comes from the interaction of the ethnic
+backgrounds of the students and the educational policy of the state in which the students reside.
+
+The plausibility of the identification assumption that predicted MTI affects employment outcomes
+only through its effects on MTI intake can be tested in samples without obvious links between MTI
+intake and employment outcomes \citep{angristLifetimeEarningsVietnam1990}. There is no persuasive
+reason why ethnicity would be the cause of differences in job market outcomes in the capital, since
+Amharic is the language of instruction in primary schools in the city and almost all students are
+proficient in the language regardless of their ethnic backgrounds. Hence, we assess the robustness
+of our key results using a sample of primary school students from Addis Ababa.

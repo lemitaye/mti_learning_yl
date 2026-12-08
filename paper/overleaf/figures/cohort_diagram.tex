@@ -1,0 +1,43 @@
+\begin{figure}[!p]
+\centering
+\caption{Young Lives survey rounds used in the Ethiopia analysis}
+\label{fig:cohort-rounds}
+\begingroup
+\definecolor{roundhistory}{RGB}{49,95,137}
+\definecolor{roundoutcome}{RGB}{25,117,109}
+\definecolor{roundother}{RGB}{104,107,115}
+% Coordinates are percentages of the source image width.
+\setlength{\unitlength}{0.01\linewidth}
+\newcommand{\roundmark}[2]{%
+  \put(#1,7.15){\makebox(0,0){\textcolor{#2}{\rule{1.6\unitlength}{1.5pt}}}}}
+\begin{picture}(100,75.43)
+  \put(0,0){\includegraphics[width=\linewidth]{figures/cohort_diagram_source.png}}
+  \roundmark{16.3}{roundhistory}
+  \roundmark{25.3}{roundhistory}
+  \roundmark{34.2}{roundhistory}
+  \roundmark{45.2}{roundhistory}
+  \roundmark{55.5}{roundoutcome}
+  \roundmark{70.0}{roundother}
+  \roundmark{84.2}{roundoutcome}
+\end{picture}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize\singlespacing\raggedright
+\textcolor{roundoutcome}{\rule{0.9em}{1.5pt}}\enspace
+\textbf{Employment outcomes.} R5 uses the older cohort. R7 uses
+in-person interviews from both cohorts. R5 also supplies schooling attainment
+for the MTI exposure measure, and R7 supplies current household size and wealth.
+\par\smallskip
+\textcolor{roundhistory}{\rule{0.9em}{1.5pt}}\enspace
+\textbf{Historical measures.} R1 supplies baseline characteristics. R2 serves as
+a fallback for historical region. R3 supplies household size and wealth for
+R5 observations and the cognitive models. R4 supplies maths and language scores.
+\par\smallskip
+\textcolor{roundother}{\rule{0.9em}{1.5pt}}\enspace
+\textbf{R6 phone survey.} Excluded from the analysis.
+\par\smallskip
+\textit{Source.} Young Lives cohort diagram, annotated by the authors.
+Interview totals and rates shown are for the study as a whole.
+\end{minipage}
+\endgroup
+\end{figure}

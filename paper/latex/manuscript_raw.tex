@@ -1,0 +1,269 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={The effects of mother tongue instruction on employment: Evidence from Ethiopia},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+
+\title{\protect\hypertarget{_zdwv8l35qt3t}{}{}The effects of mother tongue instruction on employment: Evidence from Ethiopia}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textbf{Abstract}
+
+Research on the impacts of mother tongue instruction (MTI) on labor market outcomes is limited. MTI increases salary employment opportunities in Ethiopia, without any effect on wage employment. The positive effect of MTI on salary employment is consistent with the prevailing ethno-linguistic federalism in the country and suggestive evidence in this study that cognitive ability increased with MTI. Being from a region with a historically dominant language does not confer advantages in the labor market. MTI increases employment if it is complemented by appropriate institutional and policy measures.
+
+\textbf{Keywords:} Mother Tongue Instruction; Cognitive Ability; Employment;
+
+\textbf{JEL} \textbf{Codes:} I25, I28, J21, J24, J48
+
+\hypertarget{introduction}{%
+\section{1 Introduction}\label{introduction}}
+
+In multilingual societies with historically dominant languages serving as the lingua franca, it is unclear whether the introduction of mother tongue instruction (MTI) increases employment opportunities. The association between MTI and labor market outcomes is theoretically unclear, with different channels and mediating factors suggesting that the linkage can be positive or negative, making a study of whether or not MTI affects employment outcomes essentially an empirical research endeavor. However, although whether MTI contributes to employment outcomes is a relevant topical and policy research question, the relationship has not been adequately and rigorously established.
+
+In this study, we test the conjecture that MTI induces differences in employment outcomes, through its effects on cognitive ability and proficiency in a preexisting prominent language, by exploiting a major policy change as a source of variation in the treatment. After installing ethnic federalism in 1994, Ethiopia introduced MTI in its primary schools, with each ethno-federal state adapting the national policy with different rates of intensity.\footnote{A map of Ethiopia divided into ethnic states is shown in Figure3.} Prior to 1994, Amharic was the language of instruction in elementary schools in the country, consistent with a state policy that sought to create a unitary state with Amharic as a national language.
+
+We implement an IV-2SLS identification strategy, exploiting plausibly random variations in MTI intake in different states of the country, to infer the causal effects of MTI on employment. We find that the impact of MTI on employment is mixed. MTI increased salaried employment with no discernible effect on wage employment. The finding that MTI has a positive effect on both cognitive ability and salaried employment suggests that mastery of the dominant language, Amharic, is less important to obtain salaried jobs in the country. However, the positive effects of MTI on human capital have likely been offset by its unintended adverse effects on the mastery of the dominant language in the market for wage employment, suggesting that Amharic has retained its significance in a segment of the labor market.
+
+The finding that the introduction of MTI has proven to be a double-edged sword in terms of employment generation is reasonable considering the prevailing social infrastructure in the country. Most salaried jobs are in the public sector, where employees have legal rights to work in their native languages, while there are no legal requirements on private employers to provide jobs in any language other than Amharic, a language in which potential job seekers educated in their native languages might have become less fluent over the years (\href{https://www.zotero.org/google-docs/?AHiNfr}{Seid 2022; Yimenu 2026)}. Therefore, MTI increases employment outcomes only if it is complemented with appropriate institutional and policy measures.
+
+These findings do not change when we exclude the Amhara state from the analysis. The magnitudes of MTI's effects on employment and the qualitative conclusions of the study are remarkably similar when the analysis is conducted using the overall sample or only the sample from states with previously suppressed languages, indicating that being from the region with a historically dominant language as such does not confer special advantages in the labor market.
+
+We contribute to research on the long-run labor-market consequences of the language of instruction \href{https://www.zotero.org/google-docs/?LRxdxh}{(Angrist and Lavy 1997; Eriksson 2014; Seid 2022)}. Instruction in a familiar language can help pupils build skills that certain employers might value, while proficiency in a widely used language can matter more for some jobs than for others, and we document that there is heterogeneity in how MTI affects different segments of the labor market.
+
+We draw on the broader literature on the nexus between language of instruction and learning to examine how a choice of language of instruction impacts achievements in school and in the labor market \href{https://www.zotero.org/google-docs/?2zucyd}{(Walter and Chuo 2012; Taylor and von Fintel 2016; Opare-Kumi 2024)}. Recent evaluations in other multilingual settings document how learning outcomes vary across subjects and programs \href{https://www.zotero.org/google-docs/?EyGTsn}{(Igarashi et al. 2024; Lloyd and Yang 2025; Kim and Kim 2026)}. We extend this work by connecting school-age mathematics and verbal test scores to employment outcomes in adulthood. While suggestive, these findings point to an important mechanism through which MTI affects employment outcomes.
+
+Most existing studies on the effects of MTI are conducted in countries where an international language serves as a lingua franca. For instance, studies in South Africa have examined when pupils switch to English, and work in the Philippines has examined a shift from bilingual Filipino--English instruction to a wider set of local languages \href{https://www.zotero.org/google-docs/?y9cpyZ}{(Taylor and von Fintel 2016; Igarashi et al. 2024)}. In Ethiopia, the starting point was a primary school system in which Amharic, a local language, was the dominant medium of instruction \href{https://www.zotero.org/google-docs/?iOM7E3}{(Bulcha 1997; Getachew and Derib 2006)}, and MTI was introduced to address the inherent contradictions of an Ethiopian state that prioritized the development of Amharic at the expense of other local languages. Hence, this study may yield useful insights for policymakers seeking to implement effective policy solutions to the growing demands of linguistic communities worldwide to learn and work in their native languages.
+
+Our study relates closely to three studies of Ethiopia's 1994 reform. \href{https://www.zotero.org/google-docs/?WjnM4W}{(Seid 2022)} uses variation across states and birth cohorts to study employment and hourly earnings. His analysis excludes the Southern Nations, Nationalities and Peoples Region (SNNP), and the estimated gains are smaller for cohorts in states that mandated more years of MTI. \href{https://www.zotero.org/google-docs/?vvq9zw}{Ramachandran (2017)} exploits variation across birth cohorts, regions, and ethnic groups in exposure to the introduction of Afaan Oromo as a medium of instruction under Ethiopia's 1994 education reform. Using a triple-difference design, he finds that access to MTI improved literacy by 18 percentage points, as measured by the ability to read a full sentence, and increased educational attainment by 0.65 years. \href{https://www.zotero.org/google-docs/?UZrpmJ}{Chicoine (2019)} separates the introduction of MTI from the removal of school fees (needs to be better articulated) and finds that the language reform reduced years of schooling, with no detectable effect on literacy. The schooling losses were most pronounced where the new language of instruction was written in a script that had rarely been used before the reform. We exploit the YLS-reported mother tongue and instructional language of each student to distinguish MTI exposure among children in the same region, allowing us to estimate its effects on test scores and, crucially, salary and wage employment outcomes.
+
+The paper proceeds as follows: In the next section, we will outline the prominent theoretical channels through which mother tongue instruction affects employment opportunities. In section 3, we describe the data as well as the institutional setting and the policy change that made this study possible in some detail, showing that the processes pursued by different state governments were not based on serious assessments of whether full or partial implementation of national policy would yield optimal results. After describing our key identification strategy in section 4, we proceed to discuss the main findings in section 5, contextualizing them with the social environment in which MTI was implemented. In section 6, we will demonstrate that our key findings remain robust by performing some tests, before concluding by highlighting the prominent policy implications of the study.
+
+\hypertarget{key-mechanisms}{%
+\section{2 Key Mechanisms}\label{key-mechanisms}}
+
+In theory, MTI affects outcomes in the labor market primarily through its effects on education and proficiency in a prominent language. Several studies document that MTI in early grades improves educational outcomes (e.g., \href{https://www.zotero.org/google-docs/?ro0xz0}{(Walter and Chuo 2012; Taylor and von Fintel 2016; Eriksson 2014; Seid 2016; Alidou et al. 2006; Piper et al. 2016; Ramachandran 2017; Laitin et al. 2019)}.
+
+The positive gradient of employment in education has been linked to increased participation in schools \href{https://www.zotero.org/google-docs/?ta3PjW}{(Seid 2016; Argaw 2016)}, reduced grade repetition and dropouts \href{https://www.zotero.org/google-docs/?hZLbnD}{(Benson 2000, 2005; Bender et al. 2005)} and increased chances of building non-language cognitive skills such as literacy and numeracy \href{https://www.zotero.org/google-docs/?aBk2bI}{(Eriksson 2014; Trudell 2012)}. It has also been shown that learning in native language reduces the challenges of understanding lessons, allowing students to grasp school material more easily than struggling with a language barrier \href{https://www.zotero.org/google-docs/?mgv1A1}{(Jain 2017)}.
+
+However, MTI does not necessarily lead to improved education, as the mediating factors can enhance or diminish access to curriculum content and learning \href{https://www.zotero.org/google-docs/?GTxlM7}{(Heugh et al. 2007)}. The capacity of social groups to make use of their rights, language teaching methodologies, language teaching program design, and availability of textbooks are some of the factors that determine the efficacy of learning in any language, suggesting that the impact of MTI on education may vary according to the context in which it is implemented \href{https://www.zotero.org/google-docs/?LdJvDm}{(Boateng 2019)}.
+
+Further, gains from mother tongue instruction depend heavily on labor market demand. Where a dominant local or international language is heavily rewarded in hiring or wages, schooling in ethnic languages may adversely affect mastery of the dominant language, limiting access to certain jobs.
+
+MTI may thus improve education and still result in poor job outcomes if it reduces proficiency in a dominant language. Although it helps to master international languages better at higher levels (e.g., \href{https://www.zotero.org/google-docs/?gYv4cp}{Seid 2019)}, MTI can negatively affect employment and earnings by hampering fluency in a dominant language (e.g., \href{https://www.zotero.org/google-docs/?3hReiA}{Chiswick and Miller 2015)}. Moreover, even when mother tongue instruction raises human capital, hiring practices or discrimination can affect how much those gains translate into higher wages or better jobs \href{https://www.zotero.org/google-docs/?vpHFFQ}{(Seid 2022)}.
+
+\hypertarget{the-setting-and-data}{%
+\section{3 The Setting and Data}\label{the-setting-and-data}}
+
+Ethiopia installed ethnic federalism in the early 1990's with a coalition of ethnic liberation movements forming a government, changing the unitary nature of the state \href{https://www.zotero.org/google-docs/?y04oAq}{(Henze 1992)}. The country is now a federation of different ethnic groups, and the three main groups - Amhara, Oromo, and Tegaru -- together constitute about 70percent of the country's population.\footnote{estimates are based on the 2007 Ethiopian Census.}
+
+Before the change, Amharic was the dominant language in the country, serving as the official working language of the state and the language of instruction in all primary schools \href{https://www.zotero.org/google-docs/?CDvssF}{(Heugh et al. 2007)}. In high schools, English was used as a medium of instruction for all subjects and Amharic was taught as a separate subject. The learning and dissemination of Amharic was enforced by state policy and proficiency in the language was essential for success in the job market.
+
+The new government issued a new language of instruction policy in 1994, empowering the federated ethnic states to establish mother tongue instruction in primary and middle schools under their jurisdiction \href{https://www.zotero.org/google-docs/?WTkL32}{(Heugh et al. 2007)}. The states adapted the new language of instruction policy differently, with some implementing it fully (up to and including the first eight grades of schooling, consistent with the policy), and others only partially, switching to English language instruction before students reach high school. A review of the MTI adoption processes in each state, as detailed in \href{https://www.zotero.org/google-docs/?AAkKyV}{(Heugh et al. 2007)}, shows that the geographical spread of MTI was set randomly and politicians made decisions arbitrarily based on unsubstantiated claims.
+
+Decisions not to fully comply with the national MTI policy in the state of Amhara and the Regional State of Southern Nations and Nationalities (the South) were pushed by local politicians and elites, against the recommendations of local experts in education \href{https://www.zotero.org/google-docs/?abTvhm}{(Heugh et al. 2007)}. Indeed, policy makers in these states did not present compelling arguments justifying how instituting English as a language of instruction in elementary schools would facilitate learning in communities where English is barely spoken and understood, and educators experience well-documented difficulties in communicating content in English. According to \href{https://www.zotero.org/google-docs/?A49xxH}{(Heugh et al. 2007)}:
+
+\begin{quote}
+...{[}M{]}any educators {[}in the Amhara state{]} defended the use of mother tongue to the end of primary schooling...the elite, however, were anxious for English to begin earlier because it becomes the mother of instruction (MOI) in grade nine. Reference was made to Addis Ababa, where English {[}had{]} recently been made {[}medium of instruction{]} for grades 7 and 8, and (mistakenly) to Tigray region which {[}had{]} not in fact adopted English at this level. None of those interviewed were aware of any studies done on what parents want in terms of the mother tongue or how the change might impact on student performance at upper primary levels \href{https://www.zotero.org/google-docs/?APnrkO}{(Heugh et al. 2007, 63)}.
+\end{quote}
+
+We use the Ethiopian Young Lives survey, which began following two cohorts in 2002, when children were about eight years old in the older cohort and one year old in the younger cohort. The Ethiopian sites cover Amhara, Oromia, the Southern Nations, Nationalities and Peoples Region (SNNP), Tigray, and Addis Ababa.\footnote{See the \emph{Young Lives Ethiopia survey design and sampling factsheet} (\href{https://www.younglives.org.uk/sites/default/files/migrated/ETHIOPIA-SurveyDesign-Factsheet-Jan18_0.pdf}{\underline{https://www.younglives.org.uk/sites/default/files/migrated/ETHIOPIA-SurveyDesign-Factsheet-Jan18\_0.pdf}} ) and the \emph{Round 7 survey documentation} (\href{https://www.younglives.org.uk/round-7-survey}{\underline{https://www.younglives.org.uk/round-7-survey}} ).}
+
+Figure 2 shows which survey rounds supply the measures used in the analysis. We pool employment observations for the older cohort in Round 5 (2016), when participants were about 22, with in-person observations for both cohorts in Round 7 (2023--24), when the younger and older cohorts were about 22 and 29, respectively. The unit of observation is a participant in a given round, so an older-cohort participant can contribute an observation in each round. We measure MTI exposure through Round 5 and use mathematics and language test scores from Round 4. Stunting and caregiver education are measured in Round 1, while household size and wealth come from Round 3 for Round 5 observations and from Round 7 for Round 7 observations.
+
+We classify employment using the first-ranked activity in Round 5 and the main activity in the previous 12 months in Round 7. Table 3 reports four mutually exclusive categories. Wage employment and self-employment each include farm and nonfarm work. Salaried work is a separate category, and participants who report no activity are classified as inactive. The sample excludes non-interviews, unknown activities, and work outside these categories. We require complete data on the employment outcomes, MTI exposure, the instrument, and the baseline controls. Older-cohort observations also require an observed, nonzero Round 4 language score.
+
+Table 1 reports 2,496 participant-round observations, comprising 678 from the older cohort in Round 5 and 1,818 from both cohorts in Round 7. Table 2 reports means and, for continuous variables, standard deviations separately for the four regions outside Addis Ababa (2,138 observations) and for Addis Ababa (358 observations). Outside the capital, 43.0\% of observations are self-employed, 11.7\% are wage employed, 14.7\% are salaried, and 30.5\% report no activity. In Addis Ababa, the corresponding shares are 15.9\%, 15.4\%, 36.3\%, and 32.4\%. Average Round 4 mathematics and language scores are also higher in Addis Ababa.
+
+Figure 1 shows the distribution of these four employment categories within each region outside Addis Ababa. The salaried share is highest in Oromia (18\%) and Tigray (17\%), compared with 12\% in Amhara and SNNP. The wage-employment share is highest in Amhara (20\%), followed by Tigray (13\%), SNNP (9\%), and Oromia (8\%). The self-employment share is highest in Oromia (50\%), while the share reporting no activity is highest in Amhara (42\%). Each share uses all eligible pooled observations in that region as its denominator. The regional differences are descriptive.
+
+\hypertarget{empirical-strategy}{%
+\section{4 Empirical Strategy}\label{empirical-strategy}}
+
+As described in the last section, only Oromia and Tigray fully implemented the 1994 language of instruction policy, with nearly all of their primary school students learning in their respective mother languages. However, in the Amhara state and the South, local languages are used as mediums of instruction only up to grades six and four, respectively, and all subjects are taught in English beyond these grades. In the capital city, Amharic is the language of instruction only up to grade six.\footnote{The four core states and the capital together account for about 90 percent of Ethiopia's population, with the remaining peripheral states making up the rest.}
+
+We take advantage of these facts, namely the policy-induced and plausibly random geographic variation in MTI, to implement an IV-2SLS estimation strategy for our study. The impact of MTI on employment outcomes can be identified by estimating equation (1), using the instrumental variables approach, where the exogenous instrument, the covariates, and the outcome variables are defined below. \(\text{MTIintak}e_{\text{is}}\) represents the number of years of schooling in the mother tongue of the student \(i\) in the state \(s\), and is influenced by several factors, including, crucially, the heterogeneous MTI laws in different states, which form the basis of the instrumental variable defined below. The key coefficient, \(\beta\), captures the impact of the adoption of MTI on salary and wage employment.
+
+\(Y_{\text{is}} = \alpha + \beta \cdot \text{MTIintak}e_{\text{is}} + X_{\text{is}}\prime\delta + \epsilon_{\text{is}}.\) (1)
+
+The intake of MTI is endogenous in a regression of (1), as it can potentially be impacted by unobserved individual and family-level characteristics, which also affect labor market outcomes. For example, although education is compulsory in Ethiopia for children between the ages of 5 and 16, attendance laws are barely enforced, and many students drop out before completing elementary school for many reasons, with serious consequences for their employment outcomes.
+
+Our identification strategy is also suitable for addressing issues that may arise due to noncompliance with assignment. About 10 percent of all students live outside their ethnic home states, and the majority of them do not have the option of learning in their ethnic languages. Although they constitute less than 1 percent of the sample, there are also students who choose not to learn in their mother tongues and opt for the Amharic stream of education, likely expecting that education in Amharic might enhance their learning and economic outcomes later in life.
+
+The primary outcome variables, \(Y_{\text{is}}\), are employment outcomes for the student \(i\) in the state \(s\) in 2016, when the last complete YLS was conducted. They are indicator variables for salary employment and wage employment, which are turned on if subjects were employed when the surveys were conducted in 2016 and 2024.
+
+The covariates \(X_{\text{is}}\prime\), include anthropometric measures of the students when they were eight years old, a measure of their stuntedness, an indicator of poverty based on the amount of food consumed, an index of family wealth, a measure of caregiver's education, family size, various indicators of asset ownership (including land, house, and consumer durables), access to electricity, an indicator of urbanization, a gender dummy, an indicator of type of school (public vs. private), and a few other relevant variables.
+
+The instrumental variable, \(E_{\text{is}}\), defined in (2), is what we have termed predicted MTI and is determined by the interaction of the ethnic background of the students and the MTI policies of the states where they are educated.
+
+\(E_{\text{is}} = \frac{N^{s}}{8} \cdot i^{M}.\) (2)
+
+\(N^{s}\) is the number of legally mandated years of schooling in the mother tongue in the state \(s\); \(i^{M}\) is an indicator that is switched on if student \(i\) has access to mother tongue education. Some Amhara students who attend schools in certain school districts in Oromia and the South, and a small proportion of Oromo students who attend schools in the Amhara state, have the option to be educated in their native tongues. Consequently, in addition to students attending schools in their native tongues in their home states, \(i^{M}\) is switched on: 1) for Amhara students who learn in Amharic in some school districts in Oromia and SNNP, and 2) for Oromo students learning in Afaan Oromo in the special school districts of the Amhara state.
+
+We argue that the IV is as good as randomly assigned and varies independently of job market outcomes. The only source of variation in the predicted MTI comes from the interaction of the ethnic backgrounds of the students and the educational policy of the state in which the students reside.
+
+The plausibility of the identification assumption that predicted MTI affects employment outcomes only through its effects on MTI intake can be tested in samples without obvious links between MTI intake and employment outcomes \href{https://www.zotero.org/google-docs/?aDKqzh}{(Angrist 1990)}. There is no persuasive reason why ethnicity would be the cause of differences in job market outcomes in the capital, since Amharic is the language of instruction in primary schools in the city and almost all students are proficient in the language regardless of their ethnic backgrounds. Hence, we assess the robustness of our key results using a sample of primary school students from Addis Ababa.
+
+\hypertarget{findings-and-interpretation}{%
+\section{5 Findings and Interpretation}\label{findings-and-interpretation}}
+
+In this section, we will report the key findings, framing them in relation to the theoretical channels presented in section 2 and previous evidence on the subject. We will also interpret the findings in the context of the social environment in which the MTI policy was implemented.
+
+We find that MTI increases salary employment without a discernible effect on wage employment (Table 4). ODID has released the latest rounds of YLS since we authored the paper, and our qualitative findings remain the same when we estimate the regression equation using ODID's round 5 data as reported in panels 1 to 4 in the table, or a combination of rounds 5 and 7 data with a larger sample size as reported in panels 5 to 8 of the same table. In both cases, excluding the Amhara state sample does not change the outcome, suggesting that the results are driven by the changes that occurred in states with previously suppressed languages.
+
+The conclusion that salary employment increases with MTI is consistent with the finding in this study that MTI enhances cognitive capacity (Table 5), which affirms a key theoretical insight outlined in section 2 and the emerging empirical evidence on the impact of MTI on educational outcomes in several contexts. That salary employment increased with MTI in Ethiopia thus suggests that the positive effects of educational gains due to MTI have exceeded the negative effects of the policy on the mastery of the dominant language in the market for salary employment.
+
+The finding also appears to be supported by the institutional and policy changes the country has experienced in the last three decades. When Ethiopia instituted its MTI policy in the early to mid 1990s, the ethno-federal states became the largest employers of non-farm labor in the country, and job applicants for these positions were required by law to be proficient in the local languages that had been suppressed in the previous political order.\footnote{For more detailed information on the distribution of salary and wage employment in Ethiopia, see \href{https://openknowledge.worldbank.org/bitstream/handle/10986/32093/Ethiopia-Employment-and-Jobs-Study.pdf?sequence=1\&isAllowed=y}{\underline{https://openknowledge.worldbank.org/bitstream/handle/10986/32093/Ethiopia-Employment-and-Jobs-Study.pdf?sequence=1\&isAllowed=y}}} The public sector is the largest employer of salaried jobs, with the education and health sectors leading the way, and most public services are provided by state governments that do not require the mastery of ethnic languages.
+
+However, most wage employment is provided by the private sector, where there are no language requirements in the recruitment and retention of workers. Amharic is still the key language of communication in many urban centers in the country; thus, fluency in the language is important to secure wage employment. With students educated in their native tongues losing their proficiency in Amharic \href{https://www.zotero.org/google-docs/?iJ5sdp}{(Taye 2019)}, it is not surprising that they are at a disadvantage when it comes to obtaining wage employment.
+
+In summary, the introduction of MTI in Ethiopia has proven to be a double-edged sword for its beneficiaries. Although it increased their competitiveness on the market by raising their cognitive capacity, it has put them at a distinct disadvantage when it comes to securing private sector wage employment, which requires proficiency in Amharic, in which many have become less conversant due to the policy changes in languages of instruction. Potential workers in the private sector do not have legal rights to work in their native languages in Ethiopia, and there are no laws in the books that prohibit private employers from requiring workers to be fluent in Amharic as a criterion for employment, restricting the employment opportunities of individuals whose educational outcomes have increased due to MTI.
+
+\hypertarget{robustness-checks}{%
+\section{6 Robustness Checks}\label{robustness-checks}}
+
+We implement the following procedure to verify the veracity of our findings. As discussed earlier, the plausibility of our identifying assumption would be in doubt if job market outcomes varied by ethnicity in Addis Ababa, where we expect no meaningful correlation between MTI take-up and employment, since students in the capital are equally proficient in the official working language of the city (Amharic) regardless of their ethnic backgrounds. According to Table 6, being a member of the historically dominant linguistic group does not confer clear advantages in educational and employment outcomes in Addis Ababa, and this finding supports the validity of our identification strategy.
+
+These results may seem counter-intuitive, since dominant groups typically enjoy enhanced Socioeconomic status. Ethiopia's peculiar history might explain why the finding is at variance with the general principle: Ethiopia is the only African country that managed to successfully resist external colonial aggression in unison, despite facing serious internal conflicts between its various ethnic groups, particularly between the Amhara, the Oromo, and the Tigray groups.
+
+Due to these unique circumstances, the country's ruling political and military elites have been diverse in terms of their ethnic backgrounds and have benefited from institutionalizing Amharic as the country's leading language. In other words, entry into the economic and social mainstream in the capital was available, by and large, to those who subscribed to the official rules that elevated Amharic as the country's lingua franca. Hence, despite having different ethnic backgrounds and native languages, the residents of Addis Ababa are equally proficient in Amharic, and to the extent that proficiency in the language matters for success in the labor market, the finding that ethnicity has no effect on educational and employment outcomes in the capital is not unreasonable, though atypical when viewed from a general perspective.
+
+\hypertarget{conclusion}{%
+\section{7 Conclusion}\label{conclusion}}
+
+MTI improves employment opportunities if it is complemented with favorable institutions and policies. In the absence of favorable social infrastructure, MTI does not increase employment outcomes even when it increases cognitive ability.
+
+MTI has increased salaried employment in Ethiopia, and this is an expected outcome of the key feature of the reconfiguration of the Ethiopian state along ethnic lines. The country's 1994 constitution created local states with their own official ethnic languages, increasing the prospects of securing salaried positions for those that obtain their education in their native tongues, since the various functions of the state governments are performed using local languages.
+
+However, MTI has not performed well in terms of wage employment, most likely because the overall social infrastructure in Ethiopia does not support a more robust implementation of the MTI policy. Employees do not have legal rights to work in their native tongues in the private sector, and wage employers have continued to use Amharic in conducting their day-to-day operations, restricting the employment opportunities of those who are educated in their mother tongues and may have lost some fluency in Amharic as a result.
+
+The impact of MTI on Ethiopia's development can be optimized by further devolution of power from the center to the regional states. Currently, Private sector labor law is set nationally by the federal government, and state governments do not have the mandate to set their own private sector labor laws. A devolution of power that empowers state governments to institute labor laws that afford workers legal rights to work in their native languages -- similar to what other multilingual countries (e.g., Canada, Switzerland, etc.) have successfully implemented -- may thus be needed to optimize the labor market outcomes of MTI in Ethiopia.
+
+These laws and policies can be instituted differently in different states based on the needs and capacities of each state. It would be prudent to weigh the benefits of these measures against their potential adverse effect on economic efficiency, which may result from undue restrictions on labor mobility that new laws and policies may impose. Where there are constraints on well-trained local talent, regional states can adopt laws that provide exceptions to employers to allow them to attract the requisite talent from the national labor market. Therefore, while aiming to reduce or eliminate the loss of productivity embedded in the status quo due to a preexisting bias in favor of Amharic, which, as we have shown in this paper, denies more qualified local talent the opportunity to fully participate in the labor market, policy makers in the state governments may need to proceed cautiously to avoid instituting measures that could lead to inferior economic outcomes.
+
+\hypertarget{funding}{%
+\section{Funding}\label{funding}}
+
+No funding was received.
+
+\hypertarget{disclosure-of-interest}{%
+\section{Disclosure of interest}\label{disclosure-of-interest}}
+
+No competing interest was reported by the authors.
+
+\hypertarget{section}{%
+\section{}\label{section}}
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Alidou, Hassana, Aliou Boly, Birgit Brock-Utne, Yaya Satina, Kathleen Heugh, and H. Ekkehard Wolff. 2006. \emph{Optimizing Learning and Education in Africa -- the Language Factor}.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Angrist, Joshua D. 1990. ``Lifetime Earnings and the Vietnam Era Draft Lottery: Evidence from Social Security Administrative Records.'' \emph{The American Economic Review} 80 (3): 313--36.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Angrist, Joshua D., and Victor Lavy. 1997. ``The Effect of a Change in Language of Instruction on the Returns to Schooling in Morocco.'' \emph{Journal of Labor Economics} 15 (1): S48--76.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Argaw, Bethlehem. 2016. \emph{Quasi-Experimental Evidence on the Effects of Mother Tongue-Based Education on Reading Skills and Early Labour Market Outcomes}. SSRN Scholarly Paper No. 2760337. Social Science Research Network. https://doi.org/10.2139/ssrn.2760337.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Bender, Penelope, Nadine Dutcher, David Klaus, Jane Shore, and Charlie Tesar. 2005. \emph{In Their Own Language\,: Education for All}. World Bank. https://openknowledge.worldbank.org/handle/10986/10331.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Benson, Carolyn J. 2000. ``The Primary Bilingual Education Experiment in Mozambique, 1993 to 1997.'' \emph{International Journal of Bilingual Education and Bilingualism} 3 (3): 149--66. https://doi.org/10.1080/13670050008667704.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Benson, Carolyn J. 2005. \emph{The Importance of Mother Tongue-Based Schooling for Educational Quality - UNESCO Digital Library}. Programme and meeting document. UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000146632.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Boateng, Pearl. 2019. \emph{Managing Transitions from Mother Tongue Instruction to English as the Medium Instruction}. Report. The Institute of Development Studies and Partner Organisations. https://opendocs.ids.ac.uk/articles/report/Managing\_Transitions\_from\_Mother\_Tongue\_Instruction\_to\_English\_as\_the\_Medium\_Instruction/26434258/1.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Bulcha, Mekuria. 1997. ``The Politics of Linguistic Homogenization in Ethiopia and the Conflict over the Status of `Afaan Oromoo.'\,'' \emph{African Affairs} 96 (384): 325--52.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Chicoine, Luke. 2019. ``Schooling with Learning: The Effect of Free Primary Education and Mother Tongue Instruction Reforms in Ethiopia.'' \emph{Economics of Education Review} 69 (April): 94--107. https://doi.org/10.1016/j.econedurev.2019.01.002.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Chiswick, Barry R., and Paul W. Miller. 2015. ``The Endogeneity between Language and Earnings: International Analyses.'' \emph{Journal of Labor Economics}, ahead of print, October. https://doi.org/10.1086/298374.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Eriksson, Katherine. 2014. ``Does the Language of Instruction in Primary School Affect Later Labour Market Outcomes? Evidence from South Africa.'' \emph{Economic History of Developing Regions} 29 (2): 311--35. https://doi.org/10.1080/20780389.2014.955272.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Getachew, A., and A. Derib. 2006. ``Language Policy in Ethiopia: History and Current Trends.'' \emph{Ethiopian Journal of Education and Sciences} 2 (1). https://doi.org/10.4314/ejesc.v2i1.41975.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Henze, Paul B. 1992. \emph{The Defeat of the Derg and the Establishment of New Governments in Ethiopia and Eritrea}. RAND Corporation.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Heugh, K., C. Benson, B. Bogale, and M. A. G. Yohannes. 2007. \emph{Study on Medium of Instruction in Primary Schools in Ethiopia: Final Report}. https://doi.org/10/6273.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Igarashi, Takiko, Sandy Maulana, and Daniel Suryadarma. 2024. ``Mother Tongue-Based Education in a Diverse Society and the Acquisition of Foundational Skills: Evidence from the Philippines.'' \emph{Labour Economics} 91 (December): 102641. https://doi.org/10.1016/j.labeco.2024.102641.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Jain, Tarun. 2017. ``Common Tongue: The Impact of Language on Educational Outcomes.'' \emph{The Journal of Economic History} 77 (2): 473--510. https://doi.org/10.1017/S0022050717000481.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Kim, Hyuncheol Bryant, and Seonghoon Kim. 2026. ``Learning Camp, Language of Instruction, and Education Outcomes: Evidence from a Field Experiment in Malawi.'' \emph{Economic Development and Cultural Change} 74 (4): 1353--75. https://doi.org/10.1086/739150.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Laitin, David D., Rajesh Ramachandran, and Stephen L. Walter. 2019. ``The Legacy of Colonial Language Policies and Their Impact on Student Learning: Evidence from an Experimental Program in Cameroon.'' \emph{Economic Development and Cultural Change} 68 (1): 239--72. https://doi.org/10.1086/700617.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Lloyd, Thomas, and Dean Yang. 2025. \emph{The Long Shadow of Early Education: Evidence from a Natural Experiment in the Philippines}. No. W33600. National Bureau of Economic Research. https://doi.org/10.3386/w33600.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Opare-Kumi, Jennifer. 2024. ``English Medium Instruction in Multilingual Contexts: Empirical Evidence from Ethiopia.'' \emph{International Journal of Educational Development} 105 (March): 102987. https://doi.org/10.1016/j.ijedudev.2024.102987.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Piper, Benjamin, Stephanie S. Zuilkowski, and Salome Ong'ele. 2016. ``Implementing Mother Tongue Instruction in the Real World: Results from a Medium-Scale Randomized Controlled Trial in Kenya.'' \emph{Comparative Education Review} 60 (4): 776--807. https://doi.org/10.1086/688493.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Ramachandran, Rajesh. 2017. ``Language Use in Education and Human Capital Formation: Evidence from the Ethiopian Educational Reform.'' \emph{World Development} 98 (October): 195--213. https://doi.org/10.1016/j.worlddev.2017.04.029.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Seid, Yared. 2016. ``Does Learning in Mother Tongue Matter? Evidence from a Natural Experiment in Ethiopia.'' \emph{Economics of Education Review} 55 (December): 21--38. https://doi.org/10.1016/j.econedurev.2016.08.006.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Seid, Yared. 2019. ``The Impact of Learning First in Mother Tongue: Evidence from a Natural Experiment in Ethiopia.'' \emph{Applied Economics} 51 (6): 577--93. https://doi.org/10.1080/00036846.2018.1497852.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Seid, Yared. 2022. ``Mother-Tongue Instruction and Later Labour Market Outcomes: Evidence from a Natural Experiment in Ethiopia.'' \emph{Applied Economics} 54 (54): 6254--71. https://doi.org/10.1080/00036846.2022.2083067.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Taye, Bekau Atnafu. 2019. ``The Medium of Instruction in Ethiopian Higher Education Institutions: Kotebe Metropolitan University Case Study.'' \emph{African Journal of Teacher Education} 8 (April): 1--24. https://doi.org/10.21083/ajote.v8i0.4367.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Taylor, Stephen, and Marisa von Fintel. 2016. ``Estimating the Impact of Language of Instruction in South African Primary Schools: A Fixed Effects Approach.'' \emph{Economics of Education Review} 50 (February): 75--89. https://doi.org/10.1016/j.econedurev.2016.01.003.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Trudell, Barbara. 2012. ``Early Grade Literacy in African Schools: Lessons Learned.'' In \emph{Multilingual Education in Africa: Lessons from the Juba Language-in Education Conference}, edited by Hamish McIlwraith.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Walter, Stephen L., and Kain Godfrey Chuo. 2012. \emph{The Kom Experimental MotherTongue Education Pilot Project for 2012}. Report prepared for the Kom EducationPilot Project. Yaoundé: SIL Cameroon.}
+
+\href{https://www.zotero.org/google-docs/?UGYwlS}{Yimenu, Bizuneh. 2026. ``The Politics of Language of Education in Ethiopia.'' \emph{Nationalism and Ethnic Politics} 32 (2): 204--29. https://doi.org/10.1080/13537113.2025.2554479.}
+
+\end{document}

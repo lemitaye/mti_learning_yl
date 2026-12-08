@@ -1,0 +1,32 @@
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{pdflscape}
+\usepackage[authoryear,round,semicolon]{natbib}
+\setcitestyle{aysep={},yysep={,}}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\onehalfspacing
+\setlength{\emergencystretch}{2em}
+
+% Cite from references.bib, but retain the Word bibliography's printed
+% wording for the original 31 entries. New entries use the normal natbib style.
+\newcommand{\DeclareSourceReference}[2]{%
+  \expandafter\def\csname source-reference:#1\endcsname{#2}}
+\newcommand{\SourceReference}[2]{%
+  \ifcsname source-reference:#1\endcsname
+    \csname source-reference:#1\endcsname
+  \else
+    #2%
+  \fi}
+\input{bibliography/source-entries}
