@@ -37,8 +37,8 @@ writeLines(c(
   "\\midrule", format_row(nrow(margins)), "\\bottomrule\\end{tabular}",
   "\\begin{tablenotes}\\footnotesize",
   "\\item Cells show participant-round counts and percentages of the full",
-  "lean sample, including Addis Ababa. The younger cohort contributes",
-  "employment observations in Round 7 only.",
+  "sample, including Addis Ababa. The younger cohort contributes",
+  "employment observations in round 7 only.",
   "\\end{tablenotes}\\end{threeparttable}\\end{table}"
 ), file)
 stopifnot(mirror_output(file, "tables"))
