@@ -908,6 +908,15 @@ round grouping. Panel A reports 2SLS and Panel B reports the corresponding
 first stages. The manuscript uses this table in place of the two overlapping
 employment tables. The standalone pooled table is a historical export.
 
+### Regional standard errors in active Tables 3 and 4
+
+Both stages report region-clustered CR2 standard errors in parentheses. Stars use
+conventional unclustered p-values. The IV covariance uses equivalent AER 2SLS
+fits, verified against the existing point estimates on each estimation sample.
+The conventional excluded-instrument F and the second-stage regional wild
+bootstrap are retained. Interpret inference with four policy regions in the
+full sample and three in the sample excluding Amhara.
+
 ## Addis Ababa wild bootstrap
 
 `code/16_pooled_supplementary_results.R` reports Addis Ababa wild-bootstrap

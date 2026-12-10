@@ -3,22 +3,34 @@
 # Wild AR score sign changes: Wang & Zhang (2024), section 2.3.2 / Theorem 6.1
 # https://arxiv.org/pdf/2108.13707
 # No method here guarantees exact finite-sample inference with 3--4 regions.
-table2_cluster_checks <- function(sample, outcome, controls, reference_beta) {
+regional_cr2_test <- function(model, coefficient, group) {
+  clubSandwich::coef_test(model, vcov = "CR2", cluster = group,
+                         test = "Satterthwaite", coefs = coefficient)
+}
+
+regional_iv_cr2 <- function(sample, outcome, controls, reference_beta) {
   group <- droplevels(factor(sample$region))
-  G <- nlevels(group)
-  stopifnot(G %in% c(3L, 4L), !anyNA(group))
+  stopifnot(nlevels(group) %in% c(3L, 4L), !anyNA(group))
   iv <- AER::ivreg(as.formula(paste(outcome, '~ IMTI +', controls,
-                                    '| E_is +', controls)), data = sample)
-  stopifnot(abs(coef(iv)['IMTI'] - reference_beta) < 1e-9)
-  test <- function(model, coefficient) {
-    clubSandwich::coef_test(model, vcov = 'CR2', cluster = group,
-                            test = 'Satterthwaite', coefs = coefficient)
-  }
-  ci <- test(iv, 'IMTI')
-  fs <- lm(as.formula(paste('IMTI ~ E_is +', controls)), data = sample)
-  cf <- test(fs, 'E_is')
+                                    '| E_is +', controls)),
+                   data = sample, na.action = na.fail)
+  stopifnot(nobs(iv) == nrow(sample),
+            abs(coef(iv)['IMTI'] - reference_beta) < 1e-9)
+  fs <- lm(as.formula(paste('IMTI ~ E_is +', controls)),
+           data = sample, na.action = na.fail)
+  list(group = group,
+       iv = regional_cr2_test(iv, "IMTI", group),
+       first_stage = regional_cr2_test(fs, "E_is", group))
+}
+
+table2_cluster_checks <- function(sample, outcome, controls, reference_beta) {
+  cr2 <- regional_iv_cr2(sample, outcome, controls, reference_beta)
+  group <- cr2$group
+  G <- nlevels(group)
+  ci <- cr2$iv
+  cf <- cr2$first_stage
   ar <- lm(as.formula(paste(outcome, '~ E_is +', controls)), data = sample)
-  ca <- test(ar, 'E_is')
+  ca <- regional_cr2_test(ar, "E_is", group)
   # Weak-IV robust score test of beta=0. Remove controls from the instrument
   # separately in each region, ensuring the nuisance-orthogonality condition
   # within every cluster (Wang-Zhang Assumption 1(i)). This changes the AR test
@@ -59,5 +71,6 @@ table2_cluster_checks <- function(sample, outcome, controls, reference_beta) {
     AR_p_CR2_beta0 = ca$p_Satt, AR_df_CR2 = ca$df_Satt,
     AR_p_sign_beta0 = p_sign, sign_patterns = nrow(signs),
     sign_p_min = 2 / 2^G, informative_regions = sum(informative),
-    sign_p_min_effective = effective_min), audit = audit)
+    sign_p_min_effective = effective_min), audit = audit,
+    first_stage_se_CR2 = cf$SE)
 }

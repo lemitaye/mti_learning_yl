@@ -40,6 +40,8 @@ From the repository root, run the following in order. The scripts write derived 
 
 The pooled sample uses the older cohort in Round 5 and both cohorts interviewed in person in Round 7. The employment groups use the first-ranked Round 5 activity and the main annual Round 7 activity. Check Table 2 for **2,138 non-Addis** and **358 Addis** participant-round observations. The four employment shares should sum to one before rounding within each sample. Aggregate checks are written to `temp/pooled_summary_statistics/` and `temp/r5_r7_regression_comparison/`. See [AGENTS.md](AGENTS.md) for the model definitions and inference details.
 
+Tables 3 and 4 report region-clustered CR2 standard errors in parentheses for both stages. Stars use conventional unclustered p-values. The tables also report second-stage regional wild-bootstrap standard errors and the conventional excluded-instrument F statistic.
+
 `MTI_OVERLEAF_DIR="" Rscript code/_master.R` also runs the R1–R5 model suite and selected pooled exports. Build the R7 cross section and pooled inputs first when running the master on a fresh checkout.
 
 ## Export and compile

@@ -1,6 +1,7 @@
 # Replace the employment outcomes in the revised main specification with R4 scores.
 library(tidyverse)
 source("code/helpers/fixed_employment_sample.R")
+source("code/helpers/cluster_inference.R")
 source("code/helpers/wild_iv_few_regions.R")
 source("code/helpers/export_paths.R")
 
@@ -23,6 +24,7 @@ results <- map_dfr(c(FALSE, TRUE), function(exclude_amhara) {
   map_dfr(outcomes, function(outcome) {
     sample <- drop_na(group, all_of(outcome))
     fit <- fit_main_results_iv(sample, outcome, pooled$terms)
+    cr2 <- regional_iv_cr2(sample, outcome, controls, unname(fit$iv[1]))
     wild <- wild_iv_few_regions(sample, outcome, controls, unname(fit$iv[1]))
     bind_cols(
       tibble(
@@ -30,6 +32,8 @@ results <- map_dfr(c(FALSE, TRUE), function(exclude_amhara) {
         fs_beta = fit$fs[1], fs_se = fit$fs[2], fs_p = fit$fs[4],
         fs_F = unname(fit$fs[3]^2),
         iv_beta = fit$iv[1], iv_se = fit$iv[2], iv_p = fit$iv[4],
+        fs_se_CR2 = cr2$first_stage$SE, fs_p_CR2 = cr2$first_stage$p_Satt,
+        iv_se_CR2 = cr2$iv$SE, iv_p_CR2 = cr2$iv$p_Satt,
         n = nrow(sample), participants = n_distinct(sample$child_id)
       ),
       wild$stats
@@ -63,12 +67,13 @@ writeLines(c(
   row("", rep(c("Mathematics", "Verbal"), 2)),
   "\\midrule",
   "\\multicolumn{5}{l}{\\textbf{Panel A: 2SLS (test scores)}} \\\\",
-  estimate("$MTIuse$", results$iv_beta, results$iv_se, results$iv_p),
+  estimate("$MTIuse$", results$iv_beta, results$iv_se_CR2, results$iv_p),
   row("Wild bootstrap SE", fmt(results$wild_boot_se)),
   row("Wild bootstrap $p$-value", fmt(results$wild_boot_p, 4)),
   "\\midrule",
   "\\multicolumn{5}{l}{\\textbf{Panel B: First stage (MTI exposure)}} \\\\",
-  estimate("Predicted MTI ($E_{is}$)", results$fs_beta, results$fs_se, results$fs_p),
+  estimate("Predicted MTI ($E_{is}$)", results$fs_beta,
+           results$fs_se_CR2, results$fs_p),
   row("Excluded-instrument $F$", fmt(results$fs_F, 2)),
   "\\addlinespace",
   row("Round FE", rep("Yes", nrow(results))),
@@ -86,8 +91,9 @@ writeLines(c(
   "with an observed score, counting each participant once and treating zero",
   "verbal scores as missing. The same childhood score enters for each",
   "eligible R5 or R7 record. The younger cohort enters in R7 only.",
-  "\\item Parentheses show conventional SEs. Stars use conventional inference",
-  "($^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$). Second-stage bootstrap",
+  "\\item Parentheses show region-clustered CR2 SEs. Stars use conventional (unclustered)",
+  "$p$-values ($^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$).",
+  "The excluded-instrument $F$ is conventional. Second-stage bootstrap",
   "SEs and tests of zero effect use all regional sign flips",
   "(four regions in the whole sample and three excluding Amhara).",
   "\\end{tablenotes}\\end{threeparttable}\\end{table}"
