@@ -158,7 +158,7 @@ exports <- c(
       "\\multicolumn{5}{l}{\\textbf{Panel B: 2SLS}} \\\\",
       model_rows("$MTIuse$", addis_iv), row("Wild bootstrap SE", fmt(wild["iv_se", ])),
       "\\addlinespace",
-      row("Round dummy", rep("Yes", 4)), row("Cohort dummy", rep("Yes", 4)),
+      row("Round FE", rep("Yes", 4)), row("Cohort FE", rep("Yes", 4)),
       row("Observations", addis_iv["n", ])),
     paste(common, "In cognitive models, round denotes the retained employment",
           "record. Wild bootstrap SEs use 9,999 participant-level sign draws,",

@@ -6,7 +6,7 @@ Replication package for Teferi Mergo and Lemi Daba. The analysis uses Ethiopian 
 
 - Use R 4.x or later. `code/helpers/_setup.R` checks input paths, creates output directories, and installs missing R packages from CRAN and GitHub. An internet connection and a writable R library are needed for installation.
 - Obtain the Young Lives inputs under the applicable data-access terms. Keep the original Stata files under `rawdata/` at the paths in [the raw-data catalog](code/helpers/raw_data_catalog.R). The historical extraction requires `rawdata/legacy_constructed_r1_r5/ethiopia_constructed.dta`. The R1–R7 constructed release changes historical values and definitions, so use the legacy file for that extraction.
-- A LaTeX distribution with `latexmk`, pdfLaTeX, and BibTeX is needed to build the manuscript.
+- A LaTeX distribution with `latexmk`, pdfLaTeX, and Biber is needed to build the manuscript.
 
 ## Reproduce the current exhibits
 
@@ -46,4 +46,4 @@ The pooled sample uses the older cohort in Round 5 and both cohorts interviewed 
 
 The export helper mirrors generated tables and figures to the active Dropbox-synced [Overleaf project](https://www.overleaf.com/project/6b1788e23c2f63c73bec9450) by default. Use `MTI_OVERLEAF_DIR=/path/to/project` to target a different project, or set it to an empty string for local-only runs. To export just the regenerated employment figure, run `Rscript -e 'source("code/helpers/export_paths.R"); stopifnot(mirror_output("output/figures/employ_gr.pdf", "figures"))'` with the desired destination.
 
-Build the manuscript from its Overleaf project folder with `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`. The manuscript reads `references.bib`, which Better BibTeX exports from the Zotero group `MTI_and_Employment_ETH_YLS`. Recompile after Dropbox syncs bibliography updates.
+Build the manuscript from its Overleaf project folder with `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`. The manuscript uses Chicago author–date style and reads `references.bib`, which Better BibTeX exports from the Zotero group `MTI_and_Employment_ETH_YLS`. Recompile after Dropbox syncs bibliography updates.

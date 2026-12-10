@@ -207,7 +207,9 @@ Build the active manuscript from its Dropbox/Overleaf project directory:
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The active manuscript uses pdfLaTeX and natbib/BibTeX with `plainnat`.
+The active manuscript uses pdfLaTeX and Biber with `biblatex-chicago` in
+author–date mode. The existing `\citet` and `\citep` commands use its natbib
+compatibility option.
 The earlier manuscript used `fontspec` and Times New Roman and needed XeLaTeX
 or LuaLaTeX. Check compilation logs, references, citations, table numbering,
 and the rendered pages after edits.
