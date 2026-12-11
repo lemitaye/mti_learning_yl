@@ -130,10 +130,7 @@ exports <- c(
       row("Round FE", rep("Yes", 4)), row("Cohort FE", rep("Yes", 4)),
       row("Observations", addis_iv["n", ])),
     paste("All specifications control for sex, stunting and caregiver education",
-          "(from round 1), household size, and wealth index.",
-          "Test-score regressions use one observation per participant and",
-          "round 3 household controls. Employment regressions use",
-          "participant-round observations."),
+          "(from round 1), household size, and wealth index."),
     inference_note = c(
       "Conventional standard errors in parentheses.",
       "$p$-values: $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$."
