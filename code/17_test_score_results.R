@@ -65,6 +65,7 @@ writeLines(c(
             "\\multicolumn{2}{c}{Excluding Amhara}")),
   "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
   row("", rep(c("Mathematics", "Verbal"), 2)),
+  row("", sprintf("\\multicolumn{1}{c}{(%d)}", seq_len(4))),
   "\\midrule",
   "\\multicolumn{5}{l}{\\textbf{Panel A: 2SLS (test scores)}} \\\\",
   estimate("$MTIuse$", results$iv_beta, results$iv_se_CR2, results$iv_p),

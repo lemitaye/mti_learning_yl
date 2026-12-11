@@ -30,6 +30,7 @@ lines <- c(
   row("", span(2, rep(c("Whole Sample", "Excluding Amhara"), 2))),
   rule(seq(2, 8, 2), seq(3, 9, 2)),
   row("", rep(c("Salary", "Wage"), 4)),
+  row("", sprintf("\\multicolumn{1}{c}{(%d)}", seq_len(8))),
   "\\midrule",
   paste(span(9, "\\textbf{Panel A: 2SLS (employment)}", "l"), ending),
   estimate("$MTIuse$", s$iv_beta, s$iv_se_CR2, s$iv_p),
